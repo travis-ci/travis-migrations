@@ -34,7 +34,9 @@ jobs:
       services: 
         - postgresql
       before_install:
-        - gem update --system
+        # Pinned: RubyGems 4.x ships Bundler 4, which removed the `--deployment`
+        # flag that Travis's generated `bundle install` still passes.
+        - gem update --system 3.7.2
       before_script:
         - psql --version
         - psql -c 'CREATE DATABASE travis_test;'
