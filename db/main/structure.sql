@@ -3511,7 +3511,7 @@ CREATE TABLE public.users (
     updated_at timestamp without time zone NOT NULL,
     is_admin boolean DEFAULT false,
     github_id integer,
-    github_oauth_token character varying,
+    github_oauth_token text,
     gravatar_id character varying,
     locale character varying,
     is_syncing boolean,
@@ -6999,6 +6999,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20251210225226'),
 ('20251210225227'),
 ('20251210225228'),
-('20251210225229');
+('20251210225229'),
+('20261217060837');
 
 
